@@ -680,7 +680,7 @@ extern "C" __declspec(dllimport) b32 __stdcall ReadFile(WHandle file, void* buff
     
     https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile
 */
-extern "C" __declspec(dllimport) b32 __stdcall WriteFile(WHandle file, void* buffer, u32 number_of_bytes_to_read, u32* number_of_bytes_read, void*);
+extern "C" __declspec(dllimport) b32 __stdcall WriteFile(WHandle file, void* buffer, u32 number_of_bytes_to_write, u32* number_of_bytes_written, void*);
 #endif
 
 
@@ -1293,14 +1293,14 @@ extern "C" __declspec(dllimport) b32 __stdcall GetWindowPlacement(WWindowHandle 
 // Source: User32
 #if AZEWIN_COMPILE_USER32 || AZEWIN_DEFAULT_COMPILE || 0
 /*
-https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadicona
+    https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadicona
 
-HICON LoadIconA(
+    HICON LoadIconA(
       [in, optional] HINSTANCE hInstance,
       [in]           LPCSTR    lpIconName
     );
 
-Loads the specified icon resource from the executable (.exe) file associated with an application instance.
+    Loads the specified icon resource from the executable (.exe) file associated with an application instance.
 */
 extern "C" __declspec(dllimport) WIconHandle __stdcall LoadIconA(WInstanceHandle instance, char* icon_name);
 #endif
@@ -1311,22 +1311,22 @@ extern "C" __declspec(dllimport) WIconHandle __stdcall LoadIconA(WInstanceHandle
 // Source: User32
 #if AZEWIN_COMPILE_USER32 || AZEWIN_DEFAULT_COMPILE || 0
 /*
-https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-destroywindow
+    https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-destroywindow
 
-BOOL DestroyWindow(
-                   [in] HWND hWnd
-                   );
+    BOOL DestroyWindow(
+        [in] HWND hWnd
+    );
 
-Destroys the specified window.
-The function sends WM_DESTROY and WM_NCDESTROY messages to the window to deactivate it and remove the keyboard focus from it.
-The function also destroys the window's menu, destroys timers, removes clipboard ownership, 
-and breaks the clipboard viewer chain (if the window is at the top of the viewer chain).
+    Destroys the specified window.
+    The function sends WM_DESTROY and WM_NCDESTROY messages to the window to deactivate it and remove the keyboard focus from it.
+    The function also destroys the window's menu, destroys timers, removes clipboard ownership, 
+    and breaks the clipboard viewer chain (if the window is at the top of the viewer chain).
 
-If the specified window is a parent or owner window, 
-DestroyWindow automatically destroys the associated child or owned windows when it destroys the parent or owner window. 
-The function first destroys child or owned windows, and then it destroys the parent or owner window.
+    If the specified window is a parent or owner window, 
+    DestroyWindow automatically destroys the associated child or owned windows when it destroys the parent or owner window. 
+    The function first destroys child or owned windows, and then it destroys the parent or owner window.
 
-DestroyWindow also destroys modeless dialog boxes created by the CreateDialog function.
+    DestroyWindow also destroys modeless dialog boxes created by the CreateDialog function.
 */
 extern "C" __declspec(dllimport) b32 __stdcall DestroyWindow(WWindowHandle window);
 #endif
@@ -2254,9 +2254,10 @@ constexpr u64 STANDARD_RIGHTS_REQUIRED  = 0x000F0000L;
 constexpr u64 SYNCHRONIZE               = 0x00100000L;
 constexpr u64 SEMAPHORE_ALL_ACCESS      = (STANDARD_RIGHTS_REQUIRED | SYNCHRONIZE | 0x3);
 constexpr u64 INFINITE                  = 0xFFFFFFFF;
+constexpr u32 INVALID_FILE_SIZE         = u32(0xFFFFFFFF);
 
 
-enum WFileAcces
+enum WFileAcces : u32
 {
     GENERIC_READ    = 0x80000000L,
     GENERIC_WRITE   = 0x40000000L,
